@@ -1,0 +1,12 @@
+POST https :// bfhldevapigw . healthrx . co . in / hiring / testWebhook / JAVA
+Headers :
+Authorization : < accessToken >
+Content - Type : application / json
+Body :
+{
+"finalQuery": " high_salary_employees AS ( SELECT DISTINCT e.emp_id, e.first_name, e.last_name, e.dob, e.department FROM employee e JOIN payments p ON e.emp_id = p.emp_id WHERE p.amount > 70000 ), department_aggregation AS ( SELECT d.department_id, d.department_name, AVG( AGE(CURRENT_DATE, h.dob))) AS average_age, STRING_AGG(h.first_name || ' ' || h.last_name, ', ' ORDER BY h.first_name, h.last_name) AS employee_list FROM department d JOIN high_salary_employees h ON d.department_id = h.department GROUP BY d.department_id, d.department_name ) SELECT department_name AS DEPARTMENT_NAME, ROUND(average_age, 2) AS AVERAGE_AGE, employee_list AS EMPLOYEE_LIST FROM department_aggregation ORDER BY department_id DESC;"
+
+}
+
+
+
